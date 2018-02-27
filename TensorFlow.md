@@ -50,3 +50,12 @@ Basic neural net flow:
 
 ## Other Notes
 * For multiple (not binary) classification, if encoded as a single variable (i.e. n = 1, 2, or 3) target must be converted to one-hot/dummy/binary format (i.e. `y = pd.get_dummies(y).values` -> .values call returns NumPy array)
+
+## Saving/Restoring
+* **Saving:** 
+>     <NAME> = tf.train.Saver()    
+>     <NAME>.save(<SESSION>, '<OUTPUT>.ckpt')
+* **Restoring:**
+>     <NAME> = tf.train.Saver() 
+>     with tf.Session() as <NAME>:
+>         <NAME>.restore(<SESSION>, '<OUTPUT>.ckpt')
