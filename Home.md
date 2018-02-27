@@ -6,6 +6,7 @@ Welcome to the neural-networks wiki!
 * [[Activation Function]]
 * [[Layer Types]]
 * [[Network Types]]
+* [[Backpropagation]]
 
 ## Tools/Modules
 
