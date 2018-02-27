@@ -4,6 +4,8 @@ Welcome to the neural-networks wiki!
 
 * [[Nodes]]
 * [[Activation Function]]
+* [[Layer Types]]
+* [[Network Types]]
 
 ## Tools/Modules
 
