@@ -28,10 +28,25 @@ Basic neural net flow:
 ## Network training
 1) **Initialize global variables:** `<INIT> = tf.global_variables_initializer`
 2) **Create training run session:**
-     with tf.Session() as <NAME>:
-         <INIT>.run()
-     
-         for <VAR> in range(<ITER>):
-             <NAME>.run(<TRAINING>,
-                     feed_dict={<X_OBJ>:<X_TRAIN>, <Y_OBJ>:<Y_TRAIN>})
 
+>      with tf.Session() as <NAME>:
+>            <INIT>.run()
+>     
+>            for <VAR> in range(<ITER>):
+>                <NAME>.run(<TRAINING>,
+>                        feed_dict={<X_OBJ>:<X_TRAIN>, <Y_OBJ>:<Y_TRAIN>})
+
+## Batching
+1) **Split data into 'folds':** 
+
+>     <NAME> = KFold(n_splits=<N>, shuffle=True, random_state=<NUM>)
+>     batches = [x for x, _ in <NAME>.split(X_train, y_train)]
+2) **Modify run loop:**
+
+>     for batch in batches:
+>         X_batch = X_train[batch]
+>         y_batch = y_train[batch]
+>         sess.run(training_op, feed_dict={X:X_batch, y:y_batch})
+
+## Other Notes
+* For multiple (not binary) classification, if encoded as a single variable (i.e. n = 1, 2, or 3) target must be converted to one-hot/dummy/binary format (i.e. `y = pd.get_dummies(y).values` -> .values call returns NumPy array)
