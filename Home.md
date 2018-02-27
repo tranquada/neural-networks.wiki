@@ -6,5 +6,5 @@ Welcome to the neural-networks wiki!
 * [[Activation Function]]
 
 ## Useful resources
-[TensorFlow Playground](http://playground.tensorflow.org/)
-[Neural Network Zoo](http://www.asimovinstitute.org/neural-network-zoo/)
+* [TensorFlow Playground](http://playground.tensorflow.org/)
+* [Neural Network Zoo](http://www.asimovinstitute.org/neural-network-zoo/)
